@@ -138,6 +138,17 @@ jobs:
           toolchain: ${{ matrix.rust }}
           components: clippy
 
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
       - uses: taiki-e/install-action@just
 
       - name: Run cargo clippy
