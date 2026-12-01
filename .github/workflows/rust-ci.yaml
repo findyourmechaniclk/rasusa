@@ -1,6 +1,7 @@
 # Based on https://github.com/actions-rs/meta/blob/master/recipes/msrv.md
 
 on: 
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
